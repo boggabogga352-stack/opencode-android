@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.6.1-white">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.7.0-white">
   <img alt="Platform" src="https://img.shields.io/badge/Android-arm64-black">
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-black">
 </p>
@@ -35,13 +35,16 @@ the first install — it downloads Debian and OpenCode, and Android
 likes killing things in the background.
 
 ```text
-1. Install OpenCode-v2.6.1-arm64.apk
+1. Install OpenCode-v2.7.0-arm64.apk
 2. Open the app, let the one-time setup finish
 3. You're in. Pairing is automatic.
 ```
 
-arm64 only. It was built and tested on a Galaxy S21 FE, so that's the
-phone I can honestly vouch for.
+64-bit only: arm64 for almost every phone since ~2017, x86_64 for
+emulators and Chromebooks, or the universal APK that carries both.
+Android 5.0+. Built and tested on a Galaxy S21 FE, so that's the
+phone I can honestly vouch for. 32-bit phones can't run it — OpenCode
+itself has no 32-bit build.
 
 ## Why pairing used to break (and doesn't anymore)
 
@@ -117,7 +120,7 @@ every `resources.arsc` ID. I have. There's a gate for that now.
 ./build_classes7.sh dist/classes7.dex
 python3 build_v222.py --classes7 dist/classes7.dex \
   --classes8 dist/classes8-touch.dex --strict-assets \
-  --out dist/OpenCode-v2.6.1-arm64.apk
+  --out dist/OpenCode-v2.7.0-arm64.apk
 ```
 
 Heads up: binary assets aren't in this repo. The Termux bootstrap zip,
@@ -130,7 +133,7 @@ everything I wrote is here.
 
 Real numbers, from the v2.6.1 build:
 
-- Unit checks: **91/91**
+- Unit checks: **93/93**
 - Fresh-install simulation (real scripts, stubbed externals): **40/40**
 - APK gates (structure, R-IDs, cert, label, assets): **88/88**
 - Real-binary end-to-end against official OpenCode: **12/12** —

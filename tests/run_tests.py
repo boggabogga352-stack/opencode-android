@@ -161,7 +161,7 @@ echo ok > main.py
 echo SECRET=1 > sub/.env
 echo '{{}}' > sub/credentials.json
 echo key > sub/id_rsa
-echo 'token = "FAKE-TEST-TOKEN"' > config.py
+printf 'token = "sk-%s"\n' "$(printf 'FAKE%.0s' 1 2 3 4 5 6)" > config.py
 printf 'API_KEY=\\n' > .env.example
 dd if=/dev/zero of=big.bin bs=1M count=55 2>/dev/null
 AUTO_COMMIT=1
@@ -204,7 +204,13 @@ check("jsonc parses", "jsonc-parses x" in r.stdout, r.stdout + r.stderr)
 print("== static gates ==")
 run_text, inside_text = RUN.read_text(), INSIDE.read_text()
 check("no curl|bash", "curl" not in [l for l in inside_text.splitlines() if "| bash" in l][0] if "| bash" in inside_text else True)
-check("version 2.6.1 in run.sh", 'APP_VERSION="2.6.1"' in run_text)
+check("version 2.7.0 in run.sh", 'APP_VERSION="2.7.0"' in run_text)
+check("multi-arch LXC (arm64+amd64, 32-bit rejected)",
+      "lxc_arch" in run_text and "bookworm/$lxc_arch" in run_text
+      and "64-bit phone (arm64 or x86_64)" in run_text)
+check("inside preflight amd64 + 32-bit rejected",
+      'need amd64' in INSIDE.read_text()
+      and "OpenCode needs a 64-bit phone" in INSIDE.read_text())
 check("oc run-mode fixed", "auto|run|update" in run_text)
 # v2.3.0: public-IP/Tor system removed fully. Only legacy cleanup
 # (rm of old state files, removed-key list) may mention the old names.

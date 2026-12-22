@@ -55,7 +55,7 @@ built APK. Without the flag, behavior is exactly as before.
 
 Defaults: classes7 from the v2.2.1 APK, run.sh/inside.sh and mipmap
 PNGs from the source tree, output
-dist/OpenCode-v2.6.1-arm64.apk (relative to this script's dir;
+dist/OpenCode-v2.7.0-arm64.apk (relative to this script's dir;
 explicit --out is relative to the caller's cwd).
 
 Signing passwords are read at runtime from termux-app/app/build.gradle
@@ -98,8 +98,8 @@ DEFAULT_BASE = pathlib.Path.home() / "workspace/your_files/OpenCode-CLI-v2.1.0-a
 DEFAULT_ICON_APK = pathlib.Path.home() / "workspace/your_files/OpenCode-CLI-v2.2.1-arm64.apk"
 BASE_SHA256 = "647da6a89d842d747e0567158c53d73346787bfeb76ad8685db16608a29b6729"
 
-VERSION_CODE_OLD, VERSION_CODE_NEW = 2100, 2601
-VERSION_NAME_OLD, VERSION_NAME_NEW = "2.1.0", "2.6.1"
+VERSION_CODE_OLD, VERSION_CODE_NEW = 2100, 2700
+VERSION_NAME_OLD, VERSION_NAME_NEW = "2.1.0", "2.7.0"
 
 DROP_ENTRIES = {"META-INF/MANIFEST.MF", "META-INF/CERT.SF", "META-INF/CERT.RSA"}
 MIPMAPS = [f"res/mipmap-{d}-v4/ic_launcher{s}.png"
@@ -901,8 +901,8 @@ def self_verify(out_path, base_path, strict_assets, allow_classes8=False):
     rc, badging = run([str(BT / "aapt2"), "dump", "badging", str(out_path)],
                       echo=False)
     first = badging.splitlines()[0] if badging else ""
-    gate("badging versionCode=2601 versionName=2.6.1",
-         "versionCode='2601'" in first and "versionName='2.6.1'" in first, first)
+    gate("badging versionCode=2700 versionName=2.7.0",
+         "versionCode='2700'" in first and "versionName='2.7.0'" in first, first)
     gate("application label is OpenCode (renamed, not OpenCode CLI)",
          "application-label:'OpenCode'" in badging
          and "application-label:'OpenCode CLI'" not in badging)
@@ -946,7 +946,7 @@ def main(argv=None):
     ap.add_argument("--inside-sh", default=None,
                     help="inside.sh (default: source tree asset)")
     ap.add_argument("--out", default=None,
-                    help="output APK (default: dist/OpenCode-v2.6.1-arm64.apk)")
+                    help="output APK (default: dist/OpenCode-v2.7.0-arm64.apk)")
     ap.add_argument("--base", default=str(DEFAULT_BASE), help="base APK (v2.1.0)")
     ap.add_argument("--icon-apk", default=None,
                     help="APK to take the 10 mipmap PNGs from "
@@ -962,7 +962,7 @@ def main(argv=None):
     icon_path = (pathlib.Path(args.icon_apk).expanduser()
                  if args.icon_apk else None)
     out_path = (pathlib.Path(args.out).expanduser() if args.out
-                else ROOT / "dist/OpenCode-v2.6.1-arm64.apk")
+                else ROOT / "dist/OpenCode-v2.7.0-arm64.apk")
     if not out_path.is_absolute():
         out_path = (pathlib.Path.cwd() / out_path).resolve()
     for p, label in ((base_path, "base APK"), (KEYSTORE, "keystore"),

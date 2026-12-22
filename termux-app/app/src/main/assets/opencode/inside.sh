@@ -1702,8 +1702,14 @@ arch_preflight() {
         return 1
       fi
       ;;
-    armv7*|armv6*|armhf|armel)
-      ui_error_card "Device/rootfs is $uname_m; OpenCode needs arm64" "Run opencode-repair."
+    x86_64|amd64)
+      if [ -n "$dpkg_arch" ] && [ "$dpkg_arch" != "amd64" ]; then
+        ui_error_card "Debian rootfs arch is $dpkg_arch, need amd64" "Run opencode-repair."
+        return 1
+      fi
+      ;;
+    armv7*|armv6*|armhf|armel|i686|i386)
+      ui_error_card "Device/rootfs is $uname_m; OpenCode needs a 64-bit phone" "Run opencode-repair."
       return 1
       ;;
   esac

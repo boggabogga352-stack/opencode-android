@@ -37,7 +37,7 @@ STATE="$HOME/.opencode-apk"
 # Direct connection only: never inherit a proxy route.
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY
 PROJECT="$HOME/opencodefiles"
-APP_VERSION="2.6.1"
+APP_VERSION="2.7.0"
 # Corrupt state shape (STATE/PROJECT is a regular file after a bad
 # restore/sync) must never kill or wedge launch: move it aside intact
 # and recreate the directory, so setup can resume.
@@ -2610,8 +2610,19 @@ ensure_debian() {
   # independent CDN), then OCI registry mirrors: mirror.gcr.io,
   # public.ecr.aws, docker.io last. Plain debian/debian:12 refs are
   # broken here (Docker Hub anonymous auth blocked) and not attempted.
-  local lxc_base="https://images.linuxcontainers.org/images/debian/bookworm/arm64/default"
-  local tuna_base="https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/debian/bookworm/arm64/default"
+  # Multi-arch (v2.7.0): LXC arch follows the phone. arm64 for almost
+  # every phone, amd64 for x86_64 emulators/Chromebooks. OpenCode has
+  # no 32-bit build, so 32-bit devices stop here with a clear message.
+  local lxc_arch
+  case "$(uname -m 2>/dev/null)" in
+    aarch64|arm64) lxc_arch="arm64" ;;
+    x86_64|amd64) lxc_arch="amd64" ;;
+    *)
+      log "ERROR: this device is $(uname -m 2>/dev/null); OpenCode needs a 64-bit phone (arm64 or x86_64)."
+      return 1 ;;
+  esac
+  local lxc_base="https://images.linuxcontainers.org/images/debian/bookworm/$lxc_arch/default"
+  local tuna_base="https://mirrors.tuna.tsinghua.edu.cn/lxc-images/images/debian/bookworm/$lxc_arch/default"
   if debian_lxc_source "LXC direct" "$lxc_base"; then return 0; fi
   if debian_lxc_source "TUNA mirror direct" "$tuna_base"; then return 0; fi
   if debian_oci_source "mirror.gcr.io/library/debian:12"; then

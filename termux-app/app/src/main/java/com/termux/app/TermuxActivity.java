@@ -1819,13 +1819,13 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         try {
             android.content.SharedPreferences prefs =
                 getSharedPreferences(WEB_PAIR_PREFS, Context.MODE_PRIVATE);
-            if (prefs.getInt("app_version_code", 0) != 2601) {
+            if (prefs.getInt("app_version_code", 0) != 2700) {
                 // App upgraded: drop HTTP cache so a stale SPA /
                 // service worker from the old version cannot pair
                 // against the new backend. localStorage (sign-in
                 // token) is NOT touched by clearCache.
                 mWebView.clearCache(true);
-                prefs.edit().putInt("app_version_code", 2601).apply();
+                prefs.edit().putInt("app_version_code", 2700).apply();
             }
         } catch (Throwable ignored) {
         }

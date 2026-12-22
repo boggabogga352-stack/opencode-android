@@ -140,6 +140,14 @@ class Sandbox:
         # so preflight/vault disk guards exercise their happy path.
         stub(b / "df", "echo 'Filesystem 1K-blocks Used Available Use% Mounted on'\n"
                        "echo 'overlay 157267968 6329308 149974292 5% /'\n")
+        # Sim is an arm64 phone even on an x86_64 test host (v2.7.0
+        # arch preflight compares uname -m against dpkg arch).
+        stub(b / "uname", """
+case "$*" in
+  *-m*) echo aarch64;;
+  *) exec /bin/uname "$@";;
+esac
+""")
         stub(b / "dpkg", """
 case "$*" in
   *--print-architecture*) echo arm64;;
@@ -251,6 +259,14 @@ exit 0
         b, log = self.home / ".opencode/bin", self.inside_log
         stub(b / "df", "echo 'Filesystem 1K-blocks Used Available Use% Mounted on'\n"
                        "echo 'overlay 157267968 6329308 149974292 5% /'\n")
+        # Sim is an arm64 phone even on an x86_64 test host (v2.7.0
+        # arch preflight compares uname -m against dpkg arch).
+        stub(b / "uname", """
+case "$*" in
+  *-m*) echo aarch64;;
+  *) exec /bin/uname "$@";;
+esac
+""")
         stub(b / "dpkg", """
 case "$*" in
   *--print-architecture*) echo arm64;;
