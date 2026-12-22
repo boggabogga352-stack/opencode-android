@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <rect width="1280" height="420" fill="#000000"/>
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#262626"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#dots)"/>
+  <rect width="1280" height="420" fill="url(#glow)"/>
+  <text x="640" y="128" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="6" fill="#737373">YOUR CODING AGENT, ON YOUR PHONE</text>
+  <text x="640" y="228" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="500" fill="#fafafa">OpenCode</text>
+  <rect x="560" y="262" width="160" height="2" fill="#262626"/>
+  <rect x="592" y="262" width="48" height="2" fill="#fafafa"/>
+  <text x="640" y="318" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#a1a1a1">01 Start&#160;&#160;&#160;02 Pair&#160;&#160;&#160;03 Open</text>
+  <text x="640" y="372" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#525252">127.0.0.1:4096 · on-device · Android arm64</text>
+</svg>

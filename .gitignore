@@ -1,0 +1,24 @@
+# build output
+dist/
+build/
+.gradle/
+.gradle-home/
+.gradle-user-home/
+__pycache__/
+*.pyc
+*.log
+
+# local machine stuff, never commit
+local.properties
+.oc-test/
+toolchain/
+local-repo/
+backups-*/
+truststore.jks
+*.keystore
+
+# runtime state / secrets
+.env
+web-password
+web-pair-url
+service.json

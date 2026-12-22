@@ -1,0 +1,19 @@
+buildscript {
+    repositories {
+        maven { url uri('/home/hatch/workspace/opencode-apk/local-repo') }
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.13.2"
+    }
+}
+
+allprojects {
+    repositories {
+        maven { url uri('/home/hatch/workspace/opencode-apk/local-repo') }
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+    }
+}
